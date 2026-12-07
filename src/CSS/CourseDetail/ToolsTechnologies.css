@@ -1,0 +1,311 @@
+/* =========================================================
+   Tools & Technologies Section
+========================================================= */
+
+.tt-section {
+  --tt-text: #f5f5fa;
+  --tt-text-muted: #9598ac;
+  --tt-purple: #9161f2;
+  --tt-purple-soft: rgba(145, 97, 242, 0.14);
+  --tt-blue: #4f8dfb;
+  --tt-blue-soft: rgba(79, 141, 251, 0.14);
+  --tt-teal: #2fc79e;
+  --tt-teal-soft: rgba(47, 199, 158, 0.14);
+  --tt-orange: #f6a52e;
+  --tt-orange-soft: rgba(246, 165, 46, 0.14);
+  --tt-pink: #ef5aa0;
+  --tt-pink-soft: rgba(239, 90, 160, 0.14);
+  --tt-cyan: #35b8e0;
+  --tt-cyan-soft: rgba(53, 184, 224, 0.14);
+  --tt-gold: #f0b429;
+  --tt-gold-soft: rgba(240, 180, 41, 0.14);
+
+  position: relative;
+  overflow: hidden;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  padding: 96px 54px 0px;
+  font-family: 'Barlow', sans-serif;
+  isolation: isolate;
+}
+
+.tt-section *,
+.tt-section *::before,
+.tt-section *::after {
+  box-sizing: border-box;
+}
+
+.tt-container {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+/* Soft background glows */
+.tt-glow {
+  position: absolute;
+  width: 480px;
+  height: 480px;
+  pointer-events: none;
+  z-index: 0;
+}
+.tt-glow-left {
+  top: 10%;
+  right: -10%;
+  background: radial-gradient(ellipse, rgba(60, 30, 180, 0.18) 0%, transparent 65%);
+}
+.tt-glow-right {
+  bottom: 4%;
+  left: -10%;
+  background: radial-gradient(ellipse, rgba(53, 184, 224, 0.10) 0%, transparent 65%);
+}
+
+/* -------------------- Header -------------------- */
+
+.tt-header {
+  text-align: center;
+  position: relative;
+  z-index: 2;
+  margin-bottom: 52px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.tt-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #c7d2fe;
+  border-radius: 20px;
+  padding: 6px 20px;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  margin-bottom: 22px;
+}
+
+.tt-eyebrow svg {
+  width: 14px;
+  height: 14px;
+}
+
+.tt-heading {
+  font-size: clamp(26px, 3.8vw, 50px);
+  font-weight: 900;
+  line-height: 1.22;
+  margin: 0 0 18px;
+  color: white;
+  letter-spacing: 0;
+}
+
+.tt-heading-accent {
+  background: linear-gradient(90deg, #60a5fa 0%, #818cf8 50%, #a78bfa 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.tt-subheading {
+  color: #94a3b8;
+  font-size: 15.5px;
+  text-align: center;
+  line-height: 1.75;
+  width: 50%;
+  margin: 0;
+}
+
+/* -------------------- Tools list -------------------- */
+/* Items read top-to-bottom down the first column, then the next
+   (15 tools in 2 columns = 8 on the left, 7 on the right). */
+
+.tt-list {
+  display: grid;
+  width: 100%;
+  grid-template-columns: repeat(5,1fr);
+  gap: 14px 18px;
+  justify-content: center;
+}
+
+.tt-row {
+  display: flex;
+  flex-direction: column;
+  align-items: left;
+  gap: 8px;
+  min-width: 0;
+  max-width: 100%;
+  background: rgba(8, 12, 40, 0.85);
+  border: 1.5px solid rgba(99, 115, 255, 0.25);
+  border-radius: 14px;
+  padding: 10px 20px;
+  backdrop-filter: blur(12px);
+  transition: border-color 0.25s ease, transform 0.25s ease, background 0.25s ease;
+}
+
+.tt-row:hover {
+  border-color: rgba(145, 97, 242, 0.45);
+  background: rgba(255, 255, 255, 0.035);
+  transform: translateY(-2px);
+}
+
+.tt-icon-circle {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border: 1px solid transparent;
+}
+
+.tt-icon-circle svg {
+  width: 21px;
+  height: 21px;
+}
+
+.tt-icon-purple { background: var(--tt-purple-soft); border-color: rgba(145, 97, 242, 0.35); color: var(--tt-purple); }
+.tt-icon-blue   { background: var(--tt-blue-soft);   border-color: rgba(79, 141, 251, 0.35); color: var(--tt-blue); }
+.tt-icon-teal   { background: var(--tt-teal-soft);   border-color: rgba(47, 199, 158, 0.35); color: var(--tt-teal); }
+.tt-icon-orange { background: var(--tt-orange-soft); border-color: rgba(246, 165, 46, 0.35); color: var(--tt-orange); }
+.tt-icon-pink   { background: var(--tt-pink-soft);   border-color: rgba(239, 90, 160, 0.35); color: var(--tt-pink); }
+.tt-icon-cyan   { background: var(--tt-cyan-soft);   border-color: rgba(53, 184, 224, 0.35); color: var(--tt-cyan); }
+.tt-icon-gold   { background: var(--tt-gold-soft);   border-color: rgba(240, 180, 41, 0.35); color: var(--tt-gold); }
+
+/* name on the left, application on the right */
+.tt-row-body {
+  min-width: 0;
+  display: grid;
+  align-items: center;
+  gap: 4px;
+}
+
+.tt-name {
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--tt-text);
+  margin: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.tt-app {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--tt-text-muted);
+  margin: 0;
+  min-width: 0;
+  width: auto;
+  overflow-wrap: anywhere;
+}
+
+/* -------------------- CTA -------------------- */
+
+.tt-cta-wrap {
+  display: flex;
+  justify-content: center;
+  margin-top: 40px;
+}
+
+.tt-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: linear-gradient(110deg, #3b82f6 0%, #8b5cf6 50%, #ec4899 100%);
+  border: none;
+  border-radius: 14px;
+  padding: 15px 32px;
+  color: #fff;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  text-decoration: none;
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, opacity 0.22s;
+}
+
+.tt-cta svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.tt-cta:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 40px rgba(139, 92, 246, 0.5);
+  opacity: 0.93;
+}
+
+/* -------------------- Responsive -------------------- */
+
+@media (max-width: 1200px) {
+  .tt-row-body {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+  }
+   .tt-list {
+    grid-template-columns: repeat(4,1fr);
+     gap: 14px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .tt-subheading {
+    font-size: 14px;
+    width: 70%;
+    line-height: 20px;
+  }
+   .tt-list {
+    grid-template-columns: repeat(3,1fr);
+     gap: 8px;
+  }
+}
+
+@media (max-width: 620px) {
+  .tt-section {
+    padding: 74px 16px 0px;
+  }
+  .tt-list {
+    grid-template-columns: repeat(2,1fr);
+     gap: 8px;
+  }
+
+  .tt-subheading {
+    width: 90%;
+  }
+
+  .tt-row {
+  
+    gap: 10px;
+    align-items: flex-start;
+  }
+
+
+  .tt-cta {
+    width: 100%;
+    padding: 15px 20px;
+  }
+}
+
+@media (max-width: 500px) {
+  .tt-eyebrow {
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    padding: 6px 14px;
+  }
+}
+
+@media (max-width: 380px) {
+  .tt-heading {
+    font-size: 22px;
+  }
+}

@@ -1,0 +1,382 @@
+/* =========================================================
+   Career Opportunities Section
+========================================================= */
+
+.co-section {
+  --co-text: #f5f5fa;
+  --co-text-muted: #9598ac;
+  --co-purple: #9161f2;
+  --co-purple-soft: rgba(145, 97, 242, 0.14);
+  --co-blue: #4f8dfb;
+  --co-blue-soft: rgba(79, 141, 251, 0.14);
+  --co-teal: #2fc79e;
+  --co-teal-soft: rgba(47, 199, 158, 0.14);
+  --co-orange: #f6a52e;
+  --co-orange-soft: rgba(246, 165, 46, 0.14);
+  --co-pink: #ef5aa0;
+  --co-pink-soft: rgba(239, 90, 160, 0.14);
+  --co-cyan: #35b8e0;
+  --co-cyan-soft: rgba(53, 184, 224, 0.14);
+  --co-gold: #f0b429;
+  --co-gold-soft: rgba(240, 180, 41, 0.14);
+
+  --co-gap: 18px;
+
+  position: relative;
+  overflow: hidden;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  padding: 96px 54px 0px;
+  font-family: 'Barlow', sans-serif;
+  isolation: isolate;
+}
+
+.co-section *,
+.co-section *::before,
+.co-section *::after {
+  box-sizing: border-box;
+}
+
+.co-container {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+/* Soft background glows */
+.co-glow {
+  position: absolute;
+  width: 480px;
+  height: 480px;
+  pointer-events: none;
+  z-index: 0;
+}
+.co-glow-left {
+  top: 10%;
+  right: -10%;
+  background: radial-gradient(ellipse, rgba(60, 30, 180, 0.18) 0%, transparent 65%);
+}
+.co-glow-right {
+  bottom: 6%;
+  left: -10%;
+  background: radial-gradient(ellipse, rgba(240, 180, 41, 0.08) 0%, transparent 65%);
+}
+
+/* -------------------- Header -------------------- */
+
+.co-header {
+  text-align: center;
+  position: relative;
+  z-index: 2;
+  margin-bottom: 52px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.co-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #c7d2fe;
+  border-radius: 20px;
+  padding: 6px 20px;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  margin-bottom: 22px;
+}
+
+.co-eyebrow svg {
+  width: 14px;
+  height: 14px;
+}
+
+.co-heading {
+  font-size: clamp(26px, 3.8vw, 50px);
+  font-weight: 900;
+  line-height: 1.22;
+  margin: 0 0 18px;
+  color: white;
+  letter-spacing: 0;
+}
+
+.co-heading-accent {
+  background: linear-gradient(90deg, #60a5fa 0%, #818cf8 50%, #a78bfa 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.co-subheading {
+  color: #94a3b8;
+  font-size: 15.5px;
+  text-align: center;
+  line-height: 1.75;
+  width: 60%;
+  margin: 0 0 8px;
+}
+
+.co-subheading:last-child {
+  margin-bottom: 0;
+}
+
+/* -------------------- Role cards -------------------- */
+/* Flex-wrap + centered: 7 cards = 3 + 3 + 1 (last one centered). */
+
+.co-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--co-gap);
+  width: 100%;
+}
+
+.co-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  flex: 0 0 calc((100% - 2 * var(--co-gap)) / 3);
+  min-width: 0;
+  background: rgba(8, 12, 40, 0.85);
+  border: 1.5px solid rgba(99, 115, 255, 0.25);
+  border-radius: 16px;
+  padding: 26px 24px 28px;
+  backdrop-filter: blur(12px);
+  transition: border-color 0.25s ease, transform 0.25s ease, background 0.25s ease;
+}
+
+.co-card:hover {
+  border-color: rgba(145, 97, 242, 0.45);
+  background: rgba(255, 255, 255, 0.035);
+  transform: translateY(-3px);
+}
+
+.co-number {
+  position: absolute;
+  top: 20px;
+  right: 24px;
+  font-size: 34px;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: 1px;
+  color: rgba(255, 255, 255, 0.07);
+  transition: color 0.25s ease;
+  user-select: none;
+}
+
+.co-card:hover .co-number {
+  color: rgba(167, 139, 250, 0.35);
+}
+
+.co-icon-circle {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border: 1px solid transparent;
+  margin-bottom: 4px;
+}
+
+.co-icon-circle svg {
+  width: 24px;
+  height: 24px;
+}
+
+.co-icon-purple { background: var(--co-purple-soft); border-color: rgba(145, 97, 242, 0.35); color: var(--co-purple); }
+.co-icon-blue   { background: var(--co-blue-soft);   border-color: rgba(79, 141, 251, 0.35); color: var(--co-blue); }
+.co-icon-teal   { background: var(--co-teal-soft);   border-color: rgba(47, 199, 158, 0.35); color: var(--co-teal); }
+.co-icon-orange { background: var(--co-orange-soft); border-color: rgba(246, 165, 46, 0.35); color: var(--co-orange); }
+.co-icon-pink   { background: var(--co-pink-soft);   border-color: rgba(239, 90, 160, 0.35); color: var(--co-pink); }
+.co-icon-cyan   { background: var(--co-cyan-soft);   border-color: rgba(53, 184, 224, 0.35); color: var(--co-cyan); }
+.co-icon-gold   { background: var(--co-gold-soft);   border-color: rgba(240, 180, 41, 0.35); color: var(--co-gold); }
+
+.co-title {
+  font-size: 19px;
+  font-weight: 800;
+  line-height: 1.3;
+  color: var(--co-text);
+  margin: 0;
+  padding-right: 40px;
+  overflow-wrap: anywhere;
+}
+
+.co-desc {
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: var(--co-text-muted);
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+/* -------------------- Disclaimer -------------------- */
+
+.co-disclaimer {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-top: 28px;
+  padding: 22px 28px;
+  background: linear-gradient(110deg, rgba(59, 130, 246, 0.10) 0%, rgba(139, 92, 246, 0.10) 50%, rgba(236, 72, 153, 0.08) 100%);
+  border: 1.5px solid rgba(139, 92, 246, 0.35);
+  border-radius: 18px;
+  backdrop-filter: blur(12px);
+}
+
+.co-disc-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: var(--co-purple-soft);
+  border: 1px solid rgba(145, 97, 242, 0.35);
+  color: var(--co-purple);
+}
+
+.co-disc-icon svg {
+  width: 23px;
+  height: 23px;
+}
+
+.co-disc-text {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.7;
+  color: #b4b8cc;
+}
+
+/* -------------------- CTA -------------------- */
+
+.co-cta-wrap {
+  display: flex;
+  justify-content: center;
+  margin-top: 40px;
+}
+
+.co-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: linear-gradient(110deg, #3b82f6 0%, #8b5cf6 50%, #ec4899 100%);
+  border: none;
+  border-radius: 14px;
+  padding: 15px 32px;
+  color: #fff;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  text-decoration: none;
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, opacity 0.22s;
+}
+
+.co-cta svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.co-cta:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 40px rgba(139, 92, 246, 0.5);
+  opacity: 0.93;
+}
+
+/* -------------------- Responsive -------------------- */
+
+@media (max-width: 1024px) {
+  .co-section {
+    --co-gap: 14px;
+  }
+
+  .co-subheading {
+    font-size: 14px;
+    width: 70%;
+    line-height: 20px;
+  }
+
+  /* 2 per row (last card centered below) */
+  .co-card {
+    flex: 0 0 calc((100% - var(--co-gap)) / 2);
+  }
+}
+
+@media (max-width: 620px) {
+  .co-section {
+    --co-gap: 10px;
+    padding: 74px 16px 0px;
+  }
+
+  .co-header {
+    margin-bottom: 36px;
+  }
+
+  .co-subheading {
+    width: 90%;
+  }
+
+  /* 1 per row */
+  .co-card {
+    flex: 0 0 100%;
+    padding: 22px 20px 24px;
+  }
+
+  .co-number {
+    top: 16px;
+    right: 18px;
+    font-size: 28px;
+  }
+
+  .co-title {
+    font-size: 17.5px;
+  }
+
+  .co-disclaimer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 20px 18px;
+  }
+
+  .co-disc-text {
+    font-size: 14px;
+  }
+
+  .co-cta {
+    width: 100%;
+    padding: 15px 20px;
+  }
+}
+
+@media (max-width: 500px) {
+  .co-eyebrow {
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    padding: 6px 14px;
+  }
+}
+
+@media (max-width: 380px) {
+  .co-heading {
+    font-size: 22px;
+  }
+}

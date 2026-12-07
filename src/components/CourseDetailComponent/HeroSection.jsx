@@ -111,79 +111,137 @@ const Ic = {
   ),
 };
 
-
-
-
-
+/* Icon lookup for the optional `highlights` prop */
+const HighlightIcons = {
+  clock: Ic.Clock,
+  mode: Ic.Play,
+  level: Ic.Levels,
+  code: Ic.Code,
+  ml: Ic.PieChart,
+  dl: Ic.Database,
+  adv: Ic.FileChart,
+  approach: Ic.Briefcase,
+  career: Ic.Users,
+  cert: Ic.GradCap,
+};
 
 /* ══════════════════════════════════════
    COMPONENT
 ══════════════════════════════════════ */
-export default function HeroSection({backgroundURL,course, title, headline, desc, duration, rating, syllabus_link }) {
-  
-  return (
-    
-    <div className="ch-page" 
-   style={{
-    backgroundImage: `url(${backgroundURL})`}}>
-      <div className="ch-nebula-l" />
-      <img src="/AI_Robot.png" className="ch-robot" alt="AI_Robot"/>
+export default function HeroSection({
+  backgroundURL,
+  course,
+  title,
+  headline,
+  subheadline,
+  desc,
+  highlights,
+  highlightsTitle = "Course Highlights",
+  ctaPrimary = "Enroll Now",
+  ctaSecondary = "Download Syllabus",
+  duration,
+  rating,
+  syllabus_link,
+}) {
 
-      {/* ── Top bar ── */}
-      <div className="ch-topbar">
-        <nav className="ch-breadcrumb">
-          <Link to="/our-courses/">Courses</Link>
-          <span className="ch-breadcrumb-sep">›</span>
-          <span className="ch-breadcrumb-cur">{course}</span>
-        </nav>
+  return (
+    <>
+      {/* ═══════════════ SECTION 1 : HERO ═══════════════ */}
+      <div className="ch-page"
+        style={{
+          backgroundImage: `url(${backgroundURL})`
+        }}>
+        <div className="ch-nebula-l" />
+        <img src="/AI_Robot.png" className="ch-robot" alt="AI_Robot" />
+
+        {/* ── Top bar ── */}
+        <div className="ch-topbar">
+          <nav className="ch-breadcrumb">
+            <Link to="/our-courses/">Courses</Link>
+            <span className="ch-breadcrumb-sep">›</span>
+            <span className="ch-breadcrumb-cur">{course}</span>
+          </nav>
+        </div>
+
+        {/* ── Hero grid ── */}
+        <div className="ch-hero">
+
+          {/* ════ LEFT ════ */}
+          <div className="ch-left-details">
+
+            {/* Badge */}
+            <div className="ch-course-badge">
+              <Ic.BarChart /> In-Demand Career Course
+            </div>
+
+            {/* Title */}
+            <h1 className="ch-title-detail">
+              <span className="tg">{title}</span>
+              {/* <span className="tw">with Gen AI</span> */}
+            </h1>
+
+            {/* Tagline */}
+            <p className="ch-tagline">{headline}</p>
+
+            {/* Sub headline (optional) */}
+            {subheadline && <h2 className="ch-subheadline">{subheadline}</h2>}
+
+            {/* Body – accepts a string or an array of paragraphs */}
+            <div className="ch-body-wrap">
+              {(Array.isArray(desc) ? desc : [desc]).map((p, i) => (
+                <p className="ch-body" key={i}>{p}</p>
+              ))}
+            </div>
+
+          </div>
+
+          {/* ════ RIGHT ════ */}
+          <div className="ch-right">
+
+          </div>
+        </div>
       </div>
 
-      {/* ── Hero grid ── */}
-      <div className="ch-hero">
+      {/* ═══════════════ SECTION 2 : DETAILS ═══════════════ */}
+      <section className="ch-section2">
 
-        {/* ════ LEFT ════ */}
-        <div className="ch-left-details">
+        <div className="ch-features-details">
+          {[
+            { Icon: Ic.Users, label: "Industry Expert\nTrainers" },
+            { Icon: Ic.Briefcase, label: "Real World\nProjects" },
+            { Icon: Ic.Shield, label: "100% Placement\nAssistance" },
+            { Icon: Ic.GradCap, label: "Certificate of\nCompletion" },
+          ].map(({ Icon, label }, i) => (
+            <div className="ch-feat-item" key={i}>
+              <div className="ch-feat-icon"><Icon /></div>
+              <span className="ch-feat-text" style={{ whiteSpace: "pre-line" }}>{label}</span>
+            </div>
+          ))}
+        </div>
 
-          {/* Badge */}
-          <div className="ch-course-badge">
-            <Ic.BarChart /> In-Demand Career Course
+        {/* Highlights card (new) or classic Info bar (other course pages) */}
+        {highlights ? (
+          <div className="ch-highlights">
+            <h3 className="ch-highlights-title">{highlightsTitle}</h3>
+            <div className="ch-highlights-grid">
+              {highlights.map(({ icon, label, value }, i) => {
+                const Icon = HighlightIcons[icon] || Ic.CheckCircle;
+                return (
+                  <div className="ch-hl-item" key={i}>
+                    <div className="ch-hl-icon"><Icon /></div>
+                    <div>
+                      <span className="ch-info-label">{label}</span>
+                      <span className="ch-info-value">{value}</span>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
           </div>
-
-          {/* Title */}
-          <h1 className="ch-title-detail">
-            <span className="tg">{title}</span>
-            {/* <span className="tw">with Gen AI</span> */}
-          </h1>
-
-          {/* Tagline */}
-          <p className="ch-tagline">
-            {headline}
-          </p>
-
-          {/* Body */}
-          <p className="ch-body">
-           {desc}
-          </p>
-
-          {/* Features */}
-          <div className="ch-features-details">
-            {[
-              { Icon: Ic.Users, label: "Industry Expert\nTrainers" },
-              { Icon: Ic.Briefcase, label: "Real World\nProjects" },
-              { Icon: Ic.Shield, label: "100% Placement\nAssistance" },
-              { Icon: Ic.GradCap, label: "Certificate of\nCompletion" },
-            ].map(({ Icon, label }, i) => (
-              <div className="ch-feat-item" key={i}>
-                <div className="ch-feat-icon"><Icon /></div>
-                <span className="ch-feat-text" style={{ whiteSpace: "pre-line" }}>{label}</span>
-              </div>
-            ))}
-          </div>
-
-          {/* Info bar */}
+        ) : (
           <div className="ch-info-bar">
             {[
-              { Icon: Ic.Clock, label: "Duration", value:`${duration}` },
+              { Icon: Ic.Clock, label: "Duration", value: `${duration}` },
               { Icon: Ic.Play, label: "Mode", value: "Online / Offline" },
               { Icon: Ic.Levels, label: "Level", value: "Beginner to Advanced" },
             ].map(({ Icon, label, value }, i) => (
@@ -196,7 +254,9 @@ export default function HeroSection({backgroundURL,course, title, headline, desc
               </div>
             ))}
           </div>
+        )}
 
+        <div className="ch-action-row">
           {/* Enrollment bar */}
           <div className="ch-enroll-bar">
             <div className="ch-rating">
@@ -222,23 +282,16 @@ export default function HeroSection({backgroundURL,course, title, headline, desc
           {/* CTA Buttons */}
           <div className="ch-btns">
             <Link to="/contact-us/" className="ch-btn-enroll">
-              Enroll Now
+              {ctaPrimary}
             </Link>
             <button className="ch-btn-syllabus"
-             onClick={() => window.open(`/Syllabus/${syllabus_link}`, "_blank")}>
-              <Ic.Download /> Download Syllabus
+              onClick={() => window.open(`/Syllabus/${syllabus_link}`, "_blank")}>
+              <Ic.Download /> {ctaSecondary}
             </button>
           </div>
-
-
         </div>
 
-        {/* ════ RIGHT ════ */}
-        <div className="ch-right" 
-        >
-
-        </div>
-      </div>
-    </div>
+      </section>
+    </>
   );
 }

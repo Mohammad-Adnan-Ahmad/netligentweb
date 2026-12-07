@@ -1,0 +1,435 @@
+/* =========================================================
+   What Is (Course Intro) Section - reusable
+========================================================= */
+
+.wic-section {
+  --wic-text: #f5f5fa;
+  --wic-text-muted: #9598ac;
+  --wic-purple: #9161f2;
+  --wic-purple-soft: rgba(145, 97, 242, 0.14);
+  --wic-blue: #4f8dfb;
+  --wic-blue-soft: rgba(79, 141, 251, 0.14);
+  --wic-teal: #2fc79e;
+  --wic-teal-soft: rgba(47, 199, 158, 0.14);
+  --wic-orange: #f6a52e;
+  --wic-orange-soft: rgba(246, 165, 46, 0.14);
+  --wic-pink: #ef5aa0;
+  --wic-pink-soft: rgba(239, 90, 160, 0.14);
+  --wic-cyan: #35b8e0;
+  --wic-cyan-soft: rgba(53, 184, 224, 0.14);
+  --wic-gold: #f0b429;
+  --wic-gold-soft: rgba(240, 180, 41, 0.14);
+
+  position: relative;
+  overflow: hidden;
+  padding: 96px 54px 0px;
+  font-family: 'Barlow', sans-serif;
+  isolation: isolate;
+}
+
+.wic-container {
+  position: relative;
+  z-index: 1;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+/* Soft background glows (same mood as the hero nebula) */
+.wic-glow {
+  position: absolute;
+  width: 480px;
+  height: 480px;
+  pointer-events: none;
+  z-index: 0;
+}
+.wic-glow-left {
+  top: 4%;
+  left: -10%;
+  background: radial-gradient(ellipse, rgba(60, 30, 180, 0.18) 0%, transparent 65%);
+}
+.wic-glow-right {
+  bottom: 6%;
+  right: -10%;
+  background: radial-gradient(ellipse, rgba(236, 72, 153, 0.10) 0%, transparent 65%);
+}
+
+/* -------------------- Header -------------------- */
+
+.wic-header {
+  text-align: center;
+  position: relative;
+  z-index: 2;
+  margin-bottom: 48px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.wic-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #c7d2fe;
+  border-radius: 20px;
+  padding: 6px 20px;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  margin-bottom: 22px;
+}
+
+.wic-eyebrow svg {
+  width: 14px;
+  height: 14px;
+}
+
+.wic-heading {
+  font-size: clamp(26px, 3.8vw, 50px);
+  font-weight: 900;
+  line-height: 1.22;
+  margin: 0;
+  color: white;
+  letter-spacing: 0;
+  max-width: 900px;
+}
+
+.wic-heading-accent {
+  background: linear-gradient(90deg, #60a5fa 0%, #818cf8 50%, #a78bfa 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* -------------------- AI / ML definition cards -------------------- */
+
+.wic-defs {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 28px;
+  margin-bottom: 28px;
+}
+
+.wic-def-card {
+  position: relative;
+  overflow: hidden;
+  background: rgba(8, 12, 40, 0.85);
+  border: 1.5px solid rgba(99, 115, 255, 0.32);
+  border-radius: 18px;
+  padding: 32px 32px 34px;
+  backdrop-filter: blur(12px);
+  transition: border-color 0.25s ease, transform 0.25s ease, background 0.25s ease;
+}
+
+/* coloured glow in the card's top corner */
+.wic-def-card::before {
+  content: '';
+  position: absolute;
+  top: -70px;
+  right: -70px;
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0.9;
+}
+.wic-def-purple::before { background: radial-gradient(circle, rgba(145, 97, 242, 0.28), transparent 70%); }
+.wic-def-cyan::before   { background: radial-gradient(circle, rgba(53, 184, 224, 0.26), transparent 70%); }
+
+.wic-def-card:hover {
+  border-color: rgba(145, 97, 242, 0.45);
+  background: rgba(255, 255, 255, 0.035);
+  transform: translateY(-3px);
+}
+
+.wic-def-top {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 22px;
+}
+
+.wic-icon-circle {
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid transparent;
+}
+
+.wic-icon-circle svg {
+  width: 26px;
+  height: 26px;
+}
+
+.wic-tag {
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  border-radius: 20px;
+  padding: 6px 16px;
+  border: 1px solid transparent;
+}
+.wic-tag-purple { color: var(--wic-purple); background: var(--wic-purple-soft); border-color: rgba(145, 97, 242, 0.35); }
+.wic-tag-cyan   { color: var(--wic-cyan);   background: var(--wic-cyan-soft);   border-color: rgba(53, 184, 224, 0.35); }
+
+.wic-def-title {
+  position: relative;
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--wic-text);
+  margin: 0 0 12px;
+}
+
+.wic-underline {
+  display: block;
+  width: 36px;
+  height: 3px;
+  border-radius: 2px;
+  margin: 0 0 16px;
+}
+.wic-underline-purple { background: var(--wic-purple); }
+.wic-underline-cyan   { background: var(--wic-cyan); }
+
+.wic-def-desc {
+  position: relative;
+  font-size: 15.5px;
+  line-height: 1.75;
+  color: #94a3b8;
+  margin: 0;
+}
+
+/* single definition card: centred and narrower */
+.wic-defs-single {
+  grid-template-columns: 1fr;
+  max-width: 820px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* connector badge between the two cards */
+.wic-link {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  background: linear-gradient(110deg, #3b82f6 0%, #8b5cf6 50%, #ec4899 100%);
+  box-shadow: 0 0 0 6px #00000D, 0 8px 24px rgba(139, 92, 246, 0.45);
+  z-index: 3;
+}
+
+.wic-link svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* -------------------- Icon colour helpers (shared) -------------------- */
+
+.wic-icon-purple { background: var(--wic-purple-soft); border-color: rgba(145, 97, 242, 0.35); color: var(--wic-purple); }
+.wic-icon-blue   { background: var(--wic-blue-soft);   border-color: rgba(79, 141, 251, 0.35); color: var(--wic-blue); }
+.wic-icon-teal   { background: var(--wic-teal-soft);   border-color: rgba(47, 199, 158, 0.35); color: var(--wic-teal); }
+.wic-icon-orange { background: var(--wic-orange-soft); border-color: rgba(246, 165, 46, 0.35); color: var(--wic-orange); }
+.wic-icon-pink   { background: var(--wic-pink-soft);   border-color: rgba(239, 90, 160, 0.35); color: var(--wic-pink); }
+.wic-icon-cyan   { background: var(--wic-cyan-soft);   border-color: rgba(53, 184, 224, 0.35); color: var(--wic-cyan); }
+.wic-icon-gold   { background: var(--wic-gold-soft);   border-color: rgba(240, 180, 41, 0.35); color: var(--wic-gold); }
+
+/* -------------------- Examples panel -------------------- */
+
+.wic-examples {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+  padding: 36px 34px 34px;
+  margin-bottom: 28px;
+}
+
+.wic-examples-head {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.wic-examples-intro {
+  font-size: 15.5px;
+  line-height: 1.7;
+  color: #94a3b8;
+  margin: 0 0 8px;
+}
+
+.wic-examples-title {
+  font-size: 24px;
+  font-weight: 800;
+  color: #fff;
+  margin: 0;
+}
+
+.wic-examples-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.wic-ex-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: rgba(8, 12, 40, 0.85);
+  border: 1.5px solid rgba(99, 115, 255, 0.25);
+  border-radius: 14px;
+  padding: 16px 18px;
+  transition: border-color 0.25s ease, transform 0.25s ease, background 0.25s ease;
+}
+
+.wic-ex-card:hover {
+  border-color: rgba(145, 97, 242, 0.45);
+  background: rgba(255, 255, 255, 0.035);
+  transform: translateY(-3px);
+}
+
+.wic-ex-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border: 1px solid transparent;
+}
+
+.wic-ex-icon svg {
+  width: 21px;
+  height: 21px;
+}
+
+.wic-ex-text {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--wic-text);
+  margin: 0;
+}
+
+/* -------------------- Closing statement -------------------- */
+
+.wic-closing {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  background: linear-gradient(110deg, rgba(59, 130, 246, 0.14) 0%, rgba(139, 92, 246, 0.14) 50%, rgba(236, 72, 153, 0.12) 100%);
+  border: 1px solid rgba(139, 92, 246, 0.35);
+  border-radius: 16px;
+  padding: 24px 30px;
+}
+
+.wic-closing-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: #fff;
+  background: linear-gradient(110deg, #3b82f6 0%, #8b5cf6 50%, #ec4899 100%);
+}
+
+.wic-closing-icon svg {
+  width: 24px;
+  height: 24px;
+}
+
+.wic-closing-text {
+  font-size: 16.5px;
+  font-weight: 600;
+  line-height: 1.65;
+  color: #e2e8f0;
+  margin: 0;
+}
+
+/* -------------------- Responsive -------------------- */
+
+@media (max-width: 1200px) {
+  .wic-examples-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 1024px) {
+  .wic-defs {
+    grid-template-columns: 1fr;
+  }
+
+  .wic-link {
+    display: none;
+  }
+}
+
+@media (max-width: 620px) {
+  .wic-section {
+    padding: 74px 16px 0px;
+  }
+
+  .wic-def-card {
+    padding: 26px 22px 28px;
+  }
+
+  .wic-def-title {
+    font-size: 19px;
+  }
+
+  .wic-def-desc,
+  .wic-examples-intro {
+    font-size: 14.5px;
+    line-height: 1.65;
+  }
+
+  .wic-examples {
+    padding: 26px 18px 24px;
+  }
+
+  .wic-examples-title {
+    font-size: 20px;
+  }
+
+  .wic-examples-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .wic-closing {
+    flex-direction: column;
+    text-align: center;
+    padding: 24px 20px;
+  }
+
+  .wic-closing-text {
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 500px) {
+  .wic-eyebrow {
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    padding: 6px 14px;
+  }
+}
+
+@media (max-width: 380px) {
+  .wic-heading {
+    font-size: 22px;
+  }
+}

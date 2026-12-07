@@ -112,13 +112,7 @@ const whyItems = [
 
 
 export default function AboutCourse({about_desc, course_img, courseName, achieveItems, }) {
-  const audienceItems = [
-  { icon: IconGradCap, tone: "blue", title: "Students & Graduates", text: "Build in-demand skills and start a great career." },
-  { icon: IconBriefcase, tone: "purple", title: "Working Professionals", text: "Upskill and grow in your current role." },
-  { icon: IconShuffle, tone: "green", title: "Career Switchers", text: "Start a successful career in the field of data." },
-  { icon: IconUserStar, tone: "amber", title: "Entrepreneurs & Business Owners", text: "Understand your business better and make smarter moves." },
-  { icon: IconBulb, tone: "purple", title: "Anyone Curious About Data", text: "No prior experience needed. Just the will to learn!" },
-];
+
   return (
     <section className="ac">
       <div className="ac__container">
@@ -200,30 +194,7 @@ export default function AboutCourse({about_desc, course_img, courseName, achieve
           </div>
         </div>
 
-        {/* ---- bottom: who should join ---- */}
-        <div className="ac-panel ac-audience">
-          <div className="ac-panel__header">
-            <span className="ac-panel__icon ac-panel__icon--purple">
-              <IconUsers width="18" height="18" />
-            </span>
-            <h3>Who Should Join?</h3>
-          </div>
-
-          <div className="ac-audience__grid">
-            {audienceItems.map(({ icon: Icon, tone, title, text }, i) => (
-              <div className="ac-audience__item" key={title}>
-                {i !== 0 && <span className="ac-audience__divider" aria-hidden="true" />}
-                <span className={`ac-icon-circle ac-icon-circle--${tone}`}>
-                  <Icon width="24" height="24" />
-                </span>
-                <div>
-                  <h4>{title}</h4>
-                  <p>{text}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
+    
       </div>
     </section>
   );
